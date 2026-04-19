@@ -16,12 +16,12 @@
 | 손명관 (팀장) | 성능 분석, 비즈니스 인사이트, 결론 |
 
 ## 프로젝트 구조
-"""
+'''
 purchase-conversion-prediction/
 ├── data/          # 데이터 파일 (git 미포함)
 ├── notebooks/     # 분석 노트북
 └── reports/       # 결과물
-"""
+'''
 
 ## 사용 모델
 - XGBoost
