@@ -1,4 +1,3 @@
-# purchase-conversion-prediction
 # 유저 행동 데이터 기반 구매 전환 예측
 
 ## 프로젝트 개요
