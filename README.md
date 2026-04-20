@@ -23,7 +23,26 @@ purchase-conversion-prediction/
 └── reports/       # 결과물
 ```
 
+## Feature 정의
+
+### 입력 피처 (X)
+| Feature명 | 생성 방법 | 설명 |
+|-----------|-----------|------|
+| view_count | view 이벤트 수 | 세션 내 상품 조회 횟수 |
+| cart_count | cart 이벤트 수 | 세션 내 장바구니 추가 횟수 |
+| remove_count | remove_from_cart 이벤트 수 | 세션 내 장바구니 제거 횟수 |
+| avg_price | price mean | 세션 내 평균 가격 |
+| session_duration | max(time) - min(time) | 세션 지속 시간 (분) |
+| unique_products | product_id nunique | 세션 내 조회한 고유 상품 수 |
+| unique_brands | brand nunique | 세션 내 조회한 고유 브랜드 수 |
+| hour_of_day | 세션 시작 시간 | 세션 시작 시간대 (0~23) |
+| day_of_week | 세션 시작 요일 | 세션 시작 요일 (1=일 ~ 7=토) |
+
+### 타깃 (y)
+| Feature명 | 생성 방법 | 설명 |
+|-----------|-----------|------|
+| purchase | purchase 이벤트 존재 여부 | 구매 발생 여부 (0/1) |
+
 ## 사용 모델
 - XGBoost
 - Random Forest
-- LightGBM
