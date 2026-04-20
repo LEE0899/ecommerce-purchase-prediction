@@ -26,4 +26,3 @@ purchase-conversion-prediction/
 ## 사용 모델
 - XGBoost
 - Random Forest
-- LightGBM
