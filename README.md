@@ -19,7 +19,6 @@
 ```
 purchase-conversion-prediction/
 ├── data/          # 데이터 파일 (git 미포함)
-├── feature_engineering.py  # 더미 이벤트 생성 + 세션 피처 집계
 ├── notebooks/     # 분석 노트북
 └── reports/       # 결과물
 ```
@@ -44,16 +43,6 @@ purchase-conversion-prediction/
 |-----------|-----------|------|
 | purchase | purchase 이벤트 존재 여부 | 구매 발생 여부 (0/1) |
 
-## 더미데이터 생성 흐름
-1. `feature_engineering.py`가 `dummy_events.csv` 원시 이벤트 로그를 생성
-2. 같은 스크립트가 세션 단위로 집계해서 `dummy_features.csv` 생성
-3. `data_learning.py`는 `dummy_features.csv`를 우선 사용하고, 없으면 자동 생성
-
-### 실행 예시
-```bash
-python feature_engineering.py --sessions 1000 --seed 42
-python data_learning.py
-```
 
 ## 사용 모델
 - XGBoost
