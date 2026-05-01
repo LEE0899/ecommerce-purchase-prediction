@@ -43,7 +43,6 @@ purchase-conversion-prediction/
 |-----------|-----------|------|
 | purchase | purchase 이벤트 존재 여부 | 구매 발생 여부 (0/1) |
 
-
 ## 사용 모델
 - XGBoost
 - Random Forest
