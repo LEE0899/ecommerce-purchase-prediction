@@ -75,7 +75,7 @@ ecommerce-purchase-prediction/
 
 ### 4. 데이터 분할 및 불균형 처리
 
-- Train / Validation / Test = **70 : 15 : 15**
+- Train / Validation / Test = **70 : 15 : 15** 층화 분할 (구매 비율 유지)
 - 구매율 3.44% 불균형 대응: **Train에만 SMOTE** 적용 (sampling_strategy=0.5)
   - Train 70,000건 → 101,386건 (구매율 33.33%)
   - Validation · Test는 원본 분포 유지 (실제 환경과 같은 조건에서 평가)
