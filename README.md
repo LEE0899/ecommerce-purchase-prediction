@@ -94,6 +94,7 @@ XGBoost · 랜덤포레스트 · 로지스틱 회귀 계열 10개 모델 중 Val
 
 ## 실행 방법
 
-1. Kaggle 데이터를 MySQL `session_features` 테이블로 집계합니다.
-2. `01_preprocessing.ipynb`의 DB 접속 정보를 본인 환경에 맞게 수정합니다.
-3. 노트북을 01 → 02 → 03 순서로 실행합니다. 01에서 `data/`에 train · val · test CSV가 생성됩니다.
+1. `pip install -r requirements.txt`로 패키지를 설치합니다.
+2. Kaggle 데이터를 MySQL `session_features` 테이블로 집계합니다.
+3. `01_preprocessing.ipynb`의 DB 접속 정보를 본인 환경에 맞게 수정합니다.
+4. 노트북을 01 → 02 → 03 순서로 실행합니다. 01에서 `data/`에 train · val · test CSV가 생성됩니다.
