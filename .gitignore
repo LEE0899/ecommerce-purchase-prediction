@@ -208,4 +208,7 @@ __marimo__/
 data/*.csv
 data/*.parquet
 .ipynb_checkpoints/
-!data/dummy_data.csv/
+!data/dummy_data.csv
+
+# macOS
+.DS_Store
