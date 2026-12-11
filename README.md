@@ -2,7 +2,7 @@
 
 > 2026.03 - 2026.06 · 강원대학교 데이터마이닝 팀 프로젝트 · 팀원 4명 · **데이터 전처리 담당**
 
-이커머스 세션 단위 행동 데이터로 세션 내 구매 발생 여부를 분류하는 이진 분류 모델
+온라인 쇼핑몰 방문 1회(세션) 동안의 상품 조회 · 장바구니 행동으로, 그 방문에서 구매가 일어났는지 예측하는 분류 모델
 
 🏆 2026 한국정보기술학회 하계종합학술대회 대학생 논문경진대회 **우수논문상(동상)**
 
@@ -25,7 +25,8 @@ ecommerce-purchase-prediction/
 
 - 출처: [Kaggle - eCommerce Events History in Cosmetics Shop](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop)
 - 이벤트 로그를 세션 단위로 집계한 MySQL `session_features` 테이블 (4,520,285 세션)
-- 타깃: `purchase` (세션 내 구매 발생 여부, 1/0)
+- 세션: 사용자가 쇼핑몰에 들어와서 나갈 때까지의 방문 1회 (`user_session` ID 기준)
+- 타깃: `purchase` (해당 세션에서 구매가 일어났는지, 1/0)
 
 | 범주 | 변수 |
 |------|------|
