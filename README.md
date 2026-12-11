@@ -28,11 +28,17 @@ ecommerce-purchase-prediction/
 - 세션: 사용자가 쇼핑몰에 들어와서 나갈 때까지의 방문 1회 (`user_session` ID 기준)
 - 타깃: `purchase` (해당 세션에서 구매가 일어났는지, 1/0)
 
-| 범주 | 변수 |
-|------|------|
-| 행동 | view_count, cart_count, remove_count, session_duration(분) |
-| 상품 | avg_price, unique_products, unique_brands |
-| 시간 | hour_of_day, day_of_week |
+| 범주 | 변수 | 설명 |
+|------|------|------|
+| 행동 | view_count | 세션 내 상품 조회 횟수 |
+| | cart_count | 세션 내 장바구니 추가 횟수 |
+| | remove_count | 세션 내 장바구니 제거 횟수 |
+| | session_duration | 세션 지속 시간 (마지막 이벤트 시각 - 첫 이벤트 시각, 분) |
+| 상품 | avg_price | 세션 내 이벤트 상품의 평균 가격 (달러) |
+| | unique_products | 세션 내 조회한 고유 상품 수 |
+| | unique_brands | 세션 내 조회한 고유 브랜드 수 |
+| 시간 | hour_of_day | 세션 시작 시간대 (0~23시) |
+| | day_of_week | 세션 시작 요일 (1=일 ~ 7=토) |
 
 ## 담당 파트: 데이터 전처리 및 발표자료 제작
 
