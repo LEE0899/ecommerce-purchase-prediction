@@ -46,7 +46,7 @@ ecommerce-purchase-prediction/
 
 ### 1. 이상치 처리
 
-빈 `user_session`을 제거한 뒤, 분포를 확인하고 변수별로 분위수 기반 클리핑을 적용했습니다.
+빈 `user_session` 제거 후, 변수별 분포 확인 → 분위수 기반 클리핑
 
 | 변수 | 클리핑 기준 | 적용 값 |
 |------|-------------|---------|
@@ -58,12 +58,12 @@ ecommerce-purchase-prediction/
 | unique_products | 상위 1% | 32 |
 | unique_brands | 상위 1% | 8 |
 
-- session_duration은 상위 1% 값(964분)과 0.1% 값(약 10만 분)의 차이가 커서, 상위 5~1% 구간을 비교한 뒤 2%(148분)로 정했습니다.
-- 지속 시간 0분 세션이 전체의 72.38%를 차지하고, 구매율이 0.5%로 그 외 세션(11.1%)보다 크게 낮은 것을 확인했습니다.
+- session_duration: 상위 1% 값이 964분(약 16시간)으로 비정상적으로 길어, 상위 5~1% 구간 비교 후 2%(148분)로 설정
+- avg_price: 하위 1% 0.4달러 · 5% 1.11달러로 저가 극단값이 있어 상한(1%)과 함께 하한(5%)도 적용
 
 ### 2. 샘플링
 
-- 452만 세션에서 구매 비율을 유지한 채 **10만 건**을 추출했습니다 (구매율 3.44%).
+- 452만 세션에서 구매 비율을 유지한 **10만 건** 층화 샘플링 (구매율 3.44%)
 
 ### 3. 파생 변수
 
@@ -72,25 +72,25 @@ ecommerce-purchase-prediction/
 | total_event_count | view + cart + remove | 세션 내 총 행동 수 |
 | has_cart | cart_count > 0 | 장바구니 담기 여부 |
 
-- total_event_count는 최종 모델 특성 중요도 3위(0.1436)를 기록했습니다.
+- total_event_count: 최종 모델 특성 중요도 3위 (0.1436)
 
 ### 4. 데이터 분할 및 불균형 처리
 
 - Train / Validation / Test = **70 : 15 : 15**
-- 구매율 3.44%의 불균형을 줄이기 위해 **Train에만 SMOTE**(sampling_strategy=0.5)를 적용했습니다.
+- 구매율 3.44% 불균형 대응: **Train에만 SMOTE** 적용 (sampling_strategy=0.5)
   - Train 70,000건 → 101,386건 (구매율 33.33%)
-  - Validation · Test는 원본 분포를 유지해 실제 환경과 같은 조건에서 평가했습니다.
+  - Validation · Test는 원본 분포 유지 (실제 환경과 같은 조건에서 평가)
 
 ## 결과
 
-XGBoost · 랜덤포레스트 · 로지스틱 회귀 계열 10개 모델 중 Validation F1 기준으로 **랜덤포레스트**(n_estimators=200, min_samples_leaf=5, threshold=0.67)를 최종 모델로 선정했습니다.
+XGBoost · 랜덤포레스트 · 로지스틱 회귀 계열 10개 모델 비교 → Validation F1 기준 **랜덤포레스트** 선정 (n_estimators=200, min_samples_leaf=5, threshold=0.67)
 
 | 데이터 | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |--------|-----------|--------|----|---------|--------|
 | Test | 0.4516 | 0.5872 | 0.5105 | 0.9700 | 0.5518 |
 
 - 중요 변수: session_duration, unique_products, total_event_count, unique_brands, cart_count
-- 한계: 클리핑 기준을 분할 전 전체 데이터로 계산해 정보 누수 가능성이 있으며, 세션 전체 행동을 집계한 피처를 사용하므로 실시간 사전 예측 모델로 해석하기는 어렵습니다.
+- 한계: 클리핑 기준을 분할 전 전체 데이터로 계산해 정보 누수 가능성 존재, 세션 전체 행동을 집계한 피처라 실시간 사전 예측에는 부적합
 
 ## 기술 스택
 
@@ -101,7 +101,7 @@ XGBoost · 랜덤포레스트 · 로지스틱 회귀 계열 10개 모델 중 Val
 
 ## 실행 방법
 
-1. `pip install -r requirements.txt`로 패키지를 설치합니다.
-2. Kaggle 데이터를 MySQL `session_features` 테이블로 집계합니다.
-3. `01_preprocessing.ipynb`의 DB 접속 정보를 본인 환경에 맞게 수정합니다.
-4. 노트북을 01 → 02 → 03 순서로 실행합니다. 01에서 `data/`에 train · val · test CSV가 생성됩니다.
+1. `pip install -r requirements.txt`로 패키지 설치
+2. Kaggle 데이터를 MySQL `session_features` 테이블로 집계
+3. `01_preprocessing.ipynb`의 DB 접속 정보 수정
+4. 노트북을 01 → 02 → 03 순서로 실행 (01 실행 시 `data/`에 train · val · test CSV 생성)
