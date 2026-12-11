@@ -72,7 +72,6 @@ ecommerce-purchase-prediction/
 | total_event_count | view + cart + remove | 세션 내 총 행동 수 |
 | has_cart | cart_count > 0 | 장바구니 담기 여부 |
 
-- total_event_count: 최종 모델 특성 중요도 3위 (0.1436)
 
 ### 4. 데이터 분할 및 불균형 처리
 
