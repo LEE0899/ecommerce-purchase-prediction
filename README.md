@@ -82,13 +82,20 @@ ecommerce-purchase-prediction/
 
 ## 결과
 
-XGBoost · 랜덤포레스트 · 로지스틱 회귀 계열 10개 모델 비교 → Validation F1 기준 **랜덤포레스트** 선정 (n_estimators=200, min_samples_leaf=5, threshold=0.67)
+- 비교 모델: XGBoost 2종 · 랜덤포레스트 4종 · 로지스틱 회귀 4종 (총 10개)
+- 최종 모델: **랜덤포레스트** (Validation F1 최고, 임곗값 0.67)
 
-| 데이터 | Precision | Recall | F1 | ROC-AUC | PR-AUC |
-|--------|-----------|--------|----|---------|--------|
-| Test | 0.4516 | 0.5872 | 0.5105 | 0.9700 | 0.5518 |
+**Test 성능** (15,000 세션, 실제 구매 516건)
 
-- 중요 변수: session_duration, unique_products, total_event_count, unique_brands, cart_count
+| 지표 | 값 | 의미 |
+|------|----|------|
+| Recall | 0.5872 | 실제 구매 516건 중 303건 탐지 |
+| Precision | 0.4516 | 구매 예측 671건 중 303건 적중 |
+| F1 | 0.5105 | Precision · Recall 조화 평균 |
+| PR-AUC | 0.5518 | 무작위 기준선(0.034) 대비 약 16배 |
+| ROC-AUC | 0.9700 | 불균형 데이터라 단독 판단 지표로는 부적합 |
+
+- 중요 변수: session_duration > unique_products > total_event_count > unique_brands > cart_count
 - 한계: 클리핑 기준을 분할 전 전체 데이터로 계산해 정보 누수 가능성 존재, 세션 전체 행동을 집계한 피처라 실시간 사전 예측에는 부적합
 
 ## 기술 스택
