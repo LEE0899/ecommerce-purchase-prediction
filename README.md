@@ -96,7 +96,6 @@ ecommerce-purchase-prediction/
 | ROC-AUC | 0.9700 | 불균형 데이터라 단독 판단 지표로는 부적합 |
 
 - 중요 변수: session_duration > unique_products > total_event_count > unique_brands > cart_count
-- 한계: 클리핑 기준을 분할 전 전체 데이터로 계산해 정보 누수 가능성 존재, 세션 전체 행동을 집계한 피처라 실시간 사전 예측에는 부적합
 
 ## 기술 스택
 
